@@ -4,12 +4,12 @@
 
 [[redirects]]
   from = "/enterprise"
-  to = "/"
+  to = "/deploy.html"
   status = 301
 
 [[redirects]]
   from = "/enterprise.html"
-  to = "/"
+  to = "/deploy.html"
   status = 301
 
 [[headers]]

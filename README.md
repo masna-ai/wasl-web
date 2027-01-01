@@ -1,71 +1,49 @@
 # wasl-web
 
-Standalone marketing website for `waslhq.com` focused on **WASL** as a unified gateway and iPaaS platform.
-
-## What this module includes
-
-- Main landing page: `src/index.html`
-- Public docs pages: `src/docs/`
-- Enterprise campaign variant: `src/enterprise.html`
-- Product positioning for unified gateway, FlowJS iPaaS runtime, gateway plugins, Studio, Portal, and AI governance
-- Waitlist capture integration hooks
-- Analytics and ad-pixel integration hooks
-- Static deploy configs for Vercel, Netlify, and Cloudflare Pages
-
-## Run locally
+The public website for Wasl, meant for `waslhq.com`. Plain HTML, CSS and JavaScript; the build needs only Node 18 or
+newer and installs nothing.
 
 ```bash
-npm --prefix wasl-web run dev
+npm run dev      # build, serve http://localhost:4173 and rebuild on changes
+npm run build    # write the site to dist/
+npm run check    # check links in dist/; add "-- --docs ../wasl/wasl-docs" to check documentation links too
 ```
 
-Open `http://localhost:4173`.
+## Where things are
 
-## Build
+| Path | Holds |
+|---|---|
+| `src/pages/` | One file per page. It starts with the page's title and description |
+| `src/layout.html` | The header, footer and metadata every page shares |
+| `src/styles.css`, `src/app.js` | Styles; menu, copy buttons and forms |
+| `src/public/` | Files copied as they are: logos, images, `config.js` |
+| `src/compose.yaml` | The Developer Edition file people download. Published only after the release |
+| `scripts/site.mjs` | Documentation address, release switch and redirects from old addresses |
 
-```bash
-npm --prefix wasl-web run build
-```
+`src/public/config.js` holds the lead form's address and the Google Analytics ID. Analytics load on `waslhq.com` only.
 
-Output goes to `wasl-web/dist/`.
+## Brand
 
-## Preview built site
+Wasl Blue `#2E6BFF`, Midnight `#111827` and white. The logo files come from `docs/brand` in the Wasl repository.
 
-```bash
-npm --prefix wasl-web run start
-```
+## What the site may claim
 
-## Configure waitlist + analytics
+Every statement must be true of the current release. Check it against the documentation, mark Preview features as
+Preview, and do not say Wasl is open source: the Developer Edition is free to use, its source is private.
 
-Edit `src/config.js`:
+## Release day
 
-- `waitlist.endpoint`: API endpoint to receive leads
-- `waitlist.fieldMap`: map payload field names for your backend
-- `analytics.ga4MeasurementId`: GA4 measurement ID
-- `analytics.gtmId`: reserved for GTM usage
-- `pixels.linkedinPartnerId`: LinkedIn Insight Tag partner ID
-- `pixels.googleAdsId`: Google Ads conversion ID
-- `links.github/docs/roadmap`: Open-source credibility links
+Until the release, the Developers page collects email addresses instead of offering a download. To open the download:
 
-If `waitlist.endpoint` is empty, form submission uses local success mode (no network call).
+1. Make the `wasl-studio` and `wasl-gateway` images on `ghcr.io/waslhq` public, and pull them without signing in.
+2. Copy `developer-edition/compose.yaml` from the release tag to `src/compose.yaml`.
+3. Add the reviewed license terms as `src/pages/terms.html`. The build refuses a release without it.
+4. Set `released` to `true` in `scripts/site.mjs`.
+5. Run `npm run build` and `npm run check`, then follow the page yourself on a clean computer.
 
-## A/B / campaign usage
-
-- Main page: `/`
-- Docs: `/docs/`
-- Enterprise page: `/enterprise`
-- Inline A/B variant on main page: `/?variant=enterprise`
-
-Use paid traffic to point to `/enterprise` while organic and branded traffic uses `/`.
+To see that version before then, run `WASL_WEB_RELEASED=true npm run dev`. Its link to the terms is missing until step 3.
 
 ## Deploy
 
-- GitHub Pages: this repo uses `.github/workflows/deploy-pages.yml`. In repository settings, set
-  **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. If Pages is set to
-  "Deploy from a branch" at repository root, GitHub will show this README instead of the website.
-- Vercel: uses `vercel.json`
-- Netlify: uses `netlify.toml`
-- Cloudflare Pages/Workers: uses `wrangler.toml`
-
-Recommended domain mapping:
-- Primary: `waslhq.com`
-- Optional campaign: `enterprise.waslhq.com` -> `/enterprise`
+A push to `main` runs `.github/workflows/deploy-pages.yml`. `waslhq.com` currently shows the `wasl-teaser` repository's
+site; GitHub Pages gives a domain to one repository at a time, so remove it there before adding it here.

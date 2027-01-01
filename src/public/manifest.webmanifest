@@ -1,0 +1,13 @@
+{
+  "name": "Wasl",
+  "short_name": "Wasl",
+  "description": "API management, enterprise integration and AI governance on one platform.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#2E6BFF",
+  "icons": [
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/brand-mark.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

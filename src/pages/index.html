@@ -1,0 +1,140 @@
+<!--
+title: Wasl: API management, integration and AI governance
+description: Connect your systems, publish APIs, and give AI agents approved access, on one platform you run on your own infrastructure. Free for developers.
+-->
+<section class="hero">
+  <div class="words">
+    <h1>Integrate your systems. Govern every call.</h1>
+    <p>Wasl is one platform for enterprise integration, API management and AI. Connect the systems you have, publish them as APIs, and give AI agents approved access, all on your own infrastructure.</p>
+    <div class="acts">
+      <a class="btn white" href="/developers.html#get"><!--if released-->Download for free<!--else-->Get early access<!--end--></a>
+      <a class="btn line" href="{{docs}}">Read the docs</a>
+    </div>
+  </div>
+  <svg viewBox="60 0 680 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Calls from apps, partners and AI agents pass through Wasl to your systems">
+    <path class="chan" d="M600,-60 V120 C600,275 520,350 400,350 C280,350 200,425 200,580 V780"/>
+    <g class="tok"><rect x="-78" y="-20" width="156" height="40" rx="8"/><text y="6">GET /orders</text></g>
+    <g class="tok"><rect x="-78" y="-20" width="156" height="40" rx="8"/><text y="6">tools/call</text></g>
+    <g class="tok"><rect x="-78" y="-20" width="156" height="40" rx="8"/><text y="6">order.created</text></g>
+    <g class="tok"><rect x="-78" y="-20" width="156" height="40" rx="8"/><text y="6">chat request</text></g>
+    <g class="ends"><text x="494" y="112" text-anchor="end">Apps, partners</text><text x="494" y="137" text-anchor="end">and AI agents</text>
+    <text x="312" y="600">Your systems</text></g>
+  </svg>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>Build an integration once. Serve it to apps and to AI agents.</h2>
+    <p class="lead">Draw a Flow in Studio, or write it in JavaScript. Once it is deployed as an API, you can also offer it to agents as an MCP tool, with the same policies and the same audit trail. There is no second version to build or secure.</p>
+    <figure class="gap">
+      <img class="shot" src="/img/flow-canvas.jpg" width="1432" height="650" alt="Flow Canvas in Wasl Studio: an order API looks up a customer, checks that it is active, fetches prices and enriches each order line">
+      <figcaption>Flow Canvas in Wasl Studio, with an example order Flow.</figcaption>
+    </figure>
+    <div class="split start gap">
+      <div class="code"><p>An app calls it as an API</p><pre><code>curl -X POST https://api.example.com/orders \
+  -H "x-api-key: $APP_KEY" \
+  -H "content-type: application/json" \
+  -d '{"orderId": "EXP-1001", "customerId": "C-42"}'</code></pre></div>
+      <div class="code"><p>An AI agent calls it as a tool</p><pre><code>POST /mcp/order-tools
+Authorization: Bearer $AGENT_TOKEN
+
+{"method": "tools/call", "params": {
+  "name": "fulfil-order",
+  "arguments": {"orderId": "EXP-1001", "customerId": "C-42"}}}</code></pre></div>
+    </div>
+    <p class="small" style="margin-top:16px">Shortened to show the idea. The <a href="{{docs}}/tutorials/mcp-served">MCP tutorial</a> has the full request.</p>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="in">
+    <h2>Start with what you need. Add the rest later.</h2>
+    <p class="lead">Each kind of traffic has its own runtime, so a slow model call never holds up your APIs. All of them are built, released and watched from Studio.</p>
+    <div class="rows gap">
+      <a href="/integration.html"><h3>Integration</h3><p>Connect REST, SOAP, databases, queues and SaaS. Map fields, handle errors, and run long work as background jobs with retries.</p><span>See integration</span></a>
+      <a href="/api-gateway.html"><h3>API Gateway</h3><p>Publish APIs with sign-in, rate limits, validation and caching. Developers find them and get keys in your own portal.</p><span>See API Gateway</span></a>
+      <a href="/ai-gateway.html"><h3>AI Gateway</h3><p>One OpenAI-compatible address for your model providers, with spending caps, personal-data masking and failover.</p><span>See AI Gateway</span></a>
+      <a href="/mcp-gateway.html"><h3>MCP Gateway</h3><p>Agents see only the tools you grant them. Sensitive tools can wait for a person to approve. In Preview.</p><span>See MCP Gateway</span></a>
+      <a href="/event-gateway.html"><h3>Event Gateway</h3><p>Let partners and web apps publish to Kafka and read from it over plain HTTP, without opening the broker.</p><span>See Event Gateway</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="in">
+    <h2>Four kinds of traffic, one way to control them.</h2>
+    <p class="lead">You decide who may call what, how often and at what cost in one place. The gateway for each kind of traffic enforces it.</p>
+    <div class="scroll gap">
+      <table class="stack">
+        <thead><tr><th></th><th>APIs</th><th>AI models</th><th>Agent tools</th><th>Events</th></tr></thead>
+        <tbody>
+          <tr><th>Who is calling</th><td data-l="APIs">App key, OAuth, JWT, mTLS</td><td data-l="AI models">App key, never the provider's key</td><td data-l="Agent tools">OAuth token or App key</td><td data-l="Events">App key and subscription</td></tr>
+          <tr><th>What they may use</th><td data-l="APIs">The APIs in their Plan</td><td data-l="AI models">The models in their Plan</td><td data-l="Agent tools">Only granted tools, with optional human approval</td><td data-l="Events">The topics you allow</td></tr>
+          <tr><th>How much</th><td data-l="APIs">Rate limits and quotas</td><td data-l="AI models">Token and cost caps</td><td data-l="Agent tools">Call and cost caps</td><td data-l="Events">Quotas</td></tr>
+          <tr><th>What is checked</th><td data-l="APIs">Schema, size and attack patterns</td><td data-l="AI models">Personal data and prompt guardrails</td><td data-l="Agent tools">Tool input and changes to outside tools</td><td data-l="Events">Event contracts and sensitive fields</td></tr>
+          <tr><th>What is kept</th><td data-l="APIs">Usage and traces</td><td data-l="AI models">Cost by App and model</td><td data-l="Agent tools">A record of every tool call</td><td data-l="Events">Usage and audit events</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>Connect what you already run.</h2>
+    <p class="lead">Call any REST or SOAP service directly. Use a connector for everything else, or describe your own in a single YAML file.</p>
+    <div class="names gap">
+      <div><h3>Databases and search</h3><ul><li>PostgreSQL, MySQL, Oracle and others over JDBC</li><li>MongoDB</li><li>Redis</li><li>OpenSearch</li><li>pgvector</li></ul></div>
+      <div><h3>Messaging</h3><ul><li>Kafka</li><li>RabbitMQ</li><li>MQTT</li><li>Amazon SQS and SNS</li></ul></div>
+      <div><h3>Files and services</h3><ul><li>Object storage</li><li>REST</li><li>SOAP 1.1 and 1.2</li></ul></div>
+      <div><h3>SaaS, in Preview</h3><ul><li>Salesforce and ServiceNow</li><li>HubSpot and Stripe</li><li>Slack and Atlassian</li><li>Google Workspace</li><li>Microsoft Graph</li></ul></div>
+    </div>
+    <div class="links"><a href="{{docs}}/plugins/adapters">See every connector and its status</a><a href="{{docs}}/plugins/declarative">Write your own</a></div>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="in split">
+    <div>
+      <h2>Your network, your data, your uptime.</h2>
+      <p class="lead">Put gateways next to your systems: in a cloud, in your data centre or both. Each gateway fetches its configuration from Studio, so Studio never needs a way into your networks.</p>
+      <p class="lead">If Studio is unreachable, gateways keep serving with their last configuration for up to 24 hours.</p>
+      <div class="links"><a href="/deploy.html">How deployment works</a></div>
+    </div>
+    <div class="plan">
+      <div class="studio"><b>Studio</b>Build, release, set access, read traces</div>
+      <div class="wires"><i></i><i></i><i></i></div>
+      <div class="sites">
+        <div class="site"><b>Cloud</b><ul><li>API Gateway</li><li>AI Gateway</li></ul></div>
+        <div class="site"><b>Data centre</b><ul><li>API Gateway</li><li>Worker</li></ul></div>
+        <div class="site"><b>Partner zone</b><ul><li>API Gateway</li><li>Event Gateway</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="in split">
+    <div>
+      <h2>Free for developers, with every feature.</h2>
+      <p class="lead">The Developer Edition is the same software companies run in production. It needs Docker and one file, and starts with a working API you can call.</p>
+      <div class="acts"><a class="btn" href="/developers.html"><!--if released-->Get the Developer Edition<!--else-->See the Developer Edition<!--end--></a><a class="btn line" href="/pricing.html">Compare editions</a></div>
+    </div>
+    <div class="code"><p>Start Wasl and call the sample API</p><pre><code>docker compose run --rm start
+
+curl "http://localhost:8090/hello?name=Sara"</code></pre></div>
+  </div>
+</section>
+
+<section class="band blue" id="contact">
+  <div class="in">
+    <h2>Planning something bigger?</h2>
+    <p class="lead">Tell us where to reach you. We will look at your systems with you and show how Wasl would connect them.</p>
+    <form class="lead-form" data-lead="contact" data-done="Thank you. We will write to you soon." novalidate>
+      <label for="contactEmail">Work email</label>
+      <input id="contactEmail" name="email" type="email" autocomplete="email" placeholder="name@company.com" required>
+      <button class="btn">Contact me</button>
+      <p role="status"></p>
+    </form>
+  </div>
+</section>

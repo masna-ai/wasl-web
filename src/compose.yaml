@@ -1,0 +1,162 @@
+# Wasl Developer Edition: Studio, an API Gateway and a sample API on your own computer. Needs only Docker.
+#
+#   docker compose run --rm start     start everything and show the addresses
+#   docker compose down               stop (your work is kept)
+#   docker compose down -v            stop and delete everything
+#
+# Every address is for this computer only. Passwords and keys are generated on the first start and kept in the
+# "setup" volume. Settings you can change: put them in a file named .env beside this one.
+#
+#   WASL_STUDIO_PORT=9090             Studio's port
+#   WASL_GATEWAY_PORT=8090            the API Gateway's port
+#   WASL_EGRESS_ALLOW_INSECURE=true   let your APIs call http:// addresses
+#   WASL_EGRESS_ALLOW_PRIVATE=true    let your APIs call this computer (http://host.docker.internal:<port>)
+#   WASL_VERSION=latest               the Wasl release
+
+name: wasl
+
+x-studio-image: &studio-image ${WASL_IMAGE_REGISTRY:-ghcr.io/waslhq}/wasl-studio:${WASL_VERSION:-latest}
+
+x-database: &database
+  POSTGRES_URL: jdbc:postgresql://postgres:5432/wasl
+  POSTGRES_USER: wasl
+  WASL_ENV_FILE: /run/wasl/studio.env
+
+services:
+
+  # Shows the addresses; on the first run it also deploys the sample API.
+  start:
+    image: *studio-image
+    entrypoint: ["java", "-cp", "app.jar:lib/*", "com.wasl.integration.studio.control.local.DeveloperEdition"]
+    command: ["start"]
+    healthcheck: { disable: true }
+    environment:
+      WASL_GATEWAY_URL: http://gateway:${WASL_GATEWAY_PORT:-8090}
+      WASL_GATEWAY_PORT: ${WASL_GATEWAY_PORT:-8090}
+      WASL_STUDIO_PORT: ${WASL_STUDIO_PORT:-9090}
+    volumes:
+      - setup:/app/data
+    depends_on:
+      studio: { condition: service_healthy }
+      gateway: { condition: service_healthy }
+
+  # Generates this installation's passwords and keys, once.
+  prepare:
+    image: *studio-image
+    entrypoint: ["java", "-cp", "app.jar:lib/*", "com.wasl.integration.studio.control.local.DeveloperEdition"]
+    command: ["prepare"]
+    healthcheck: { disable: true }
+    volumes:
+      - setup:/app/data
+
+  # Creates the database tables, and upgrades them when WASL_VERSION changes.
+  migrate:
+    image: *studio-image
+    entrypoint: ["/app/entrypoint.sh", "java", "-cp", "app.jar:lib/*", "com.wasl.integration.core.db.MigrationCli"]
+    command: ["apply"]
+    healthcheck: { disable: true }
+    environment:
+      <<: *database
+    volumes:
+      - setup:/run/wasl:ro
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: wasl
+      POSTGRES_USER: wasl
+      POSTGRES_PASSWORD_FILE: /run/wasl/database-password
+    volumes:
+      - database:/var/lib/postgresql/data
+      - setup:/run/wasl:ro
+    healthcheck:
+      # Over TCP: while the image creates the database, its temporary server answers on the socket only.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "wasl", "-d", "wasl"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+    depends_on:
+      prepare: { condition: service_completed_successfully }
+
+  # Counts rate limits and quotas. Gateways refuse a Redis that does not save to disk.
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    volumes:
+      - redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  studio:
+    image: *studio-image
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${WASL_STUDIO_PORT:-9090}:9090"
+    environment:
+      <<: *database
+      REDIS_HOST: redis
+      # Plain HTTP on this computer only. Safari drops a Secure cookie there, and nobody could sign in.
+      STUDIO_COOKIE_INSECURE: "true"
+      WASL_CONTROL_PLANE_PUBLIC_URL: http://localhost:${WASL_STUDIO_PORT:-9090}
+      WASL_STUDIO_PUBLIC_ORIGIN: http://localhost:${WASL_STUDIO_PORT:-9090}
+      WASL_EGRESS_ALLOW_INSECURE: ${WASL_EGRESS_ALLOW_INSECURE:-false}
+      WASL_EGRESS_ALLOW_PRIVATE: ${WASL_EGRESS_ALLOW_PRIVATE:-false}
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes:
+      - studio:/app/data
+      - setup:/run/wasl:ro
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:9090/health/ready"]
+      interval: 3s
+      timeout: 5s
+      retries: 60
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+
+  gateway:
+    image: ${WASL_IMAGE_REGISTRY:-ghcr.io/waslhq}/wasl-gateway:${WASL_VERSION:-latest}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${WASL_GATEWAY_PORT:-8090}:${WASL_GATEWAY_PORT:-8090}"
+    networks:
+      default:
+        # The address Studio's API test calls. The port is the same inside and outside, so one address works for both.
+        aliases: [default.default.localhost]
+    environment:
+      GATEWAY_PORT: ${WASL_GATEWAY_PORT:-8090}
+      ENABLE_PORTAL: "true"
+      WASL_CONTROL_PLANE_URL: http://studio:9090
+      WASL_RUNTIME_DISPLAY_NAME: local-gateway
+      WASL_ENV_FILE: /run/wasl/gateway.env
+      REDIS_HOST: redis
+      WASL_EGRESS_ALLOW_INSECURE: ${WASL_EGRESS_ALLOW_INSECURE:-false}
+      WASL_EGRESS_ALLOW_PRIVATE: ${WASL_EGRESS_ALLOW_PRIVATE:-false}
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes:
+      - gateway:/app/data
+      - setup:/run/wasl:ro
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8190/health/ready"]
+      interval: 3s
+      timeout: 5s
+      retries: 60
+    depends_on:
+      studio: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+volumes:
+  setup:
+  database:
+  redis:
+  studio:
+  gateway:
