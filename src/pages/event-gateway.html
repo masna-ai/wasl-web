@@ -1,0 +1,32 @@
+<!--
+title: Event Gateway: Kafka over HTTP | Wasl
+description: Let partners, web and mobile apps publish to Kafka and read from it over HTTP, with App keys, event contracts and quotas.
+-->
+<section class="head"><div class="in split">
+  <div>
+    <h1>Share Kafka topics without sharing Kafka.</h1>
+    <p class="sub">Partners and apps send and receive events over HTTP with their own key. Your brokers stay inside your network.</p>
+    <div class="acts"><a class="btn white" href="/#contact">Contact us</a><a class="btn line" href="{{docs}}/gateways/event">Event Gateway docs</a></div>
+  </div>
+  <div><div class="code"><p>Publish an event</p><pre><code>curl -X POST https://events.example.com/events/orders/records \
+  -H "x-api-key: $EVENT_KEY" \
+  -H "content-type: application/json" \
+  -d '{"orderId": "order-123", "status": "created"}'</code></pre></div>
+  <div class="code"><p>Read events as they arrive</p><pre><code>curl -N -G https://events.example.com/events/orders/stream \
+  -d subscriptionId=web \
+  -H "x-api-key: $EVENT_KEY"</code></pre></div></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Useful when the other side does not speak Kafka.</h2>
+  <dl class="facts gap">
+    <div><dt>Partners who send you events</dt><dd>They make a normal HTTPS request. You receive a clean record on your topic.</dd></div>
+    <div><dt>Live updates in a browser</dt><dd>Stream shipment or payment changes straight to a page with server-sent events.</dd></div>
+    <div><dt>Work that follows an event</dt><dd>Start a background Flow for each event, with retries.</dd></div>
+  </dl>
+</div></section>
+
+<section class="band tint"><div class="in split start">
+  <div><h2>Checked before it reaches the topic.</h2><ul class="plain"><li>Events must match the JSON contract you set</li><li>Sensitive fields can be masked</li><li>Each App has its own quota and subscription</li><li>Endpoints are versioned and released like APIs</li></ul></div>
+  <div><h2>What to know first.</h2><ul class="plain"><li>It works with Kafka-compatible brokers.</li><li>It offers HTTP only. Kafka clients still connect to your brokers directly.</li><li>The Helm chart runs one replica for consumers, so reading pauses briefly during an upgrade.</li></ul></div>
+</div><div class="in"><div class="links"><a href="{{docs}}/tutorials/event-endpoint">Publish your first event endpoint</a><a href="{{docs}}/gateways/event/limits">Limits</a></div></div></section>

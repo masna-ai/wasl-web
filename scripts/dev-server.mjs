@@ -1,63 +1,44 @@
+// Serves dist/. In dev mode it rebuilds when src/ changes; with --dist it serves what was built.
 import http from 'node:http';
-import fs from 'node:fs/promises';
+import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const root = path.resolve(__dirname, '..');
-const useDist = process.argv.includes('--dist');
-const baseDir = path.join(root, useDist ? 'dist' : 'src');
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(here, '..');
+const dist = path.join(root, 'dist');
 const port = Number(process.env.WASL_WEB_PORT || 4173);
-
 const types = {
-  '.html': 'text/html; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.js': 'application/javascript; charset=utf-8',
-  '.json': 'application/json; charset=utf-8',
-  '.svg': 'image/svg+xml',
-  '.png': 'image/png',
-  '.jpg': 'image/jpeg',
-  '.webp': 'image/webp',
-  '.avif': 'image/avif',
-  '.ico': 'image/x-icon'
+  '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.xml': 'application/xml',
+  '.txt': 'text/plain; charset=utf-8', '.yaml': 'text/yaml; charset=utf-8', '.webmanifest': 'application/manifest+json'
 };
 
-function sanitize(urlPath) {
-  const cleaned = (urlPath || '/').split('?')[0];
-  const normalized = path.normalize(cleaned).replace(/^\.\.(\/|\\|$)/, '');
-  return normalized === '/' ? '/index.html' : normalized;
+function build() {
+  try {
+    execFileSync(process.execPath, [path.join(here, 'build.mjs')], { stdio: 'inherit' });
+  } catch {
+    console.error('[wasl-web] The build failed; still serving the last one.');
+  }
 }
 
-const server = http.createServer(async (req, res) => {
-  const rel = sanitize(req.url);
-  const filePath = path.join(baseDir, rel);
+if (!process.argv.includes('--dist')) {
+  build();
+  let timer;
+  fs.watch(path.join(root, 'src'), { recursive: true }, () => {
+    clearTimeout(timer);
+    timer = setTimeout(build, 150);
+  });
+}
 
-  try {
-    const stat = await fs.stat(filePath);
-    if (stat.isDirectory()) {
-      const index = path.join(filePath, 'index.html');
-      const content = await fs.readFile(index);
-      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-      res.end(content);
-      return;
-    }
-    const ext = path.extname(filePath).toLowerCase();
-    const content = await fs.readFile(filePath);
-    res.writeHead(200, { 'content-type': types[ext] || 'application/octet-stream' });
-    res.end(content);
-  } catch {
-    try {
-      const fallback = await fs.readFile(path.join(baseDir, 'index.html'));
-      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-      res.end(fallback);
-    } catch {
-      res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
-      res.end('Not found');
-    }
-  }
-});
-
-server.listen(port, () => {
-  console.log(`[wasl-web] Serving ${useDist ? 'dist' : 'src'} at http://localhost:${port}`);
-});
+http.createServer((req, res) => {
+  const address = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+  let file = path.join(dist, path.normalize(address));
+  if (!file.startsWith(dist)) file = dist;
+  if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
+  const found = fs.existsSync(file);
+  if (!found) file = path.join(dist, '404.html');
+  res.writeHead(found ? 200 : 404, { 'content-type': types[path.extname(file)] || 'application/octet-stream' });
+  fs.createReadStream(file).pipe(res);
+}).listen(port, () => console.log(`[wasl-web] http://localhost:${port}`));

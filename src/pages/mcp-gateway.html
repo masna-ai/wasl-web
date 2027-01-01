@@ -1,0 +1,38 @@
+<!--
+title: MCP Gateway: approved tools for AI agents | Wasl
+description: Offer your APIs and Flows to AI agents as MCP tools. Grant tools one by one, ask a person to approve sensitive calls, and audit every call.
+-->
+<section class="head"><div class="in split">
+  <div>
+    <p class="stage">Enterprise Preview</p>
+    <h1>Give AI agents tools, not the keys to everything.</h1>
+    <p class="sub">Turn APIs and Flows you already run into tools for agents. Each agent sees only what you grant, and you can see and stop every call.</p>
+    <div class="acts"><a class="btn white" href="/#contact">Contact us</a><a class="btn line" href="{{docs}}/gateways/mcp">MCP Gateway docs</a></div>
+  </div>
+  <div class="code"><p>What a support agent may do</p><pre><code>find-order        allowed
+track-shipment    allowed
+issue-refund      a person must approve
+delete-customer   not visible</code></pre></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Your own systems, as tools.</h2>
+  <p class="lead">Pick the operations to expose from an API you have deployed. The tool takes its inputs from the API's definition and keeps its policies. Remove the API and the tool goes with it.</p>
+  <dl class="facts gap">
+    <div><dt>Nothing is granted by default</dt><dd>An agent's tool list holds only the tools in its Plan and grants. Everything else is invisible to it.</dd></div>
+    <div><dt>A person in the loop</dt><dd>Mark a tool as needing approval. The call waits, an operator is alerted, and one approval allows one call.</dd></div>
+    <div><dt>Limits that hold</dt><dd>Cap calls and cost per agent, so a loop cannot run up a bill.</dd></div>
+    <div><dt>Freeze at once</dt><dd>Suspend an agent, a grant or a whole server in an emergency.</dd></div>
+  </dl>
+</div></section>
+
+<section class="band dark"><div class="in split start">
+  <div><h2>Other people's MCP servers, with a gate.</h2><p class="lead">Agents reach outside servers through Wasl, and only the ones you approved.</p></div>
+  <ul class="plain" style="color:#d3daea;margin-top:0;font-size:19px"><li>An allowlist of outside servers</li><li>A check of the tools each server offers</li><li>A tool that changes after approval is held until someone reviews it</li><li>The same record of every call</li></ul>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>What to know first.</h2>
+  <ul class="plain"><li>The gateway serves the 2026-07-28 version of MCP. Check that your agent's client supports it.</li><li>It serves tools. Other parts of MCP are not offered.</li><li>The Helm chart runs one MCP Gateway replica during the Preview.</li><li>An A2A gateway, for calls between agents, is in an earlier Preview.</li></ul>
+  <div class="links"><a href="{{docs}}/tutorials/mcp-served">Publish your first tools</a><a href="{{docs}}/gateways/mcp/configure">Configure a server</a><a href="{{docs}}/gateways/a2a">A2A Preview</a></div>
+</div></section>

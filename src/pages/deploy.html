@@ -1,0 +1,53 @@
+<!--
+title: Deploy and operate Wasl on your infrastructure
+description: Run Wasl on Kubernetes or Linux servers. Gateways sit next to your systems and keep serving when Studio is unreachable.
+-->
+<section class="head"><div class="in split">
+  <div>
+    <h1>Run it where your systems are.</h1>
+    <p class="sub">Studio holds the configuration. Gateways carry the traffic, wherever you place them, and do not need Studio to answer each call.</p>
+    <div class="acts"><a class="btn white" href="/#contact">Talk to us</a><a class="btn line" href="{{docs}}/operations/production">Production guide</a></div>
+  </div>
+  <div class="code"><p>One release, three places</p><pre><code>orders, revision 14
+
+test                 1 of 1 gateways
+production-europe    4 of 4 gateways
+production-on-site   2 of 2 gateways</code></pre></div>
+</div></section>
+
+<section class="band tint"><div class="in">
+  <h2>One place to manage, many places to run.</h2>
+  <p class="lead">A fleet is a group of gateways with the same settings, such as test, production or a region. You deploy a revision to a fleet, and every gateway in it picks the revision up.</p>
+  <div class="plan gap">
+    <div class="studio"><b>Studio and PostgreSQL</b>Configuration, releases, audit log and usage</div>
+    <div class="wires"><i></i><i></i><i></i></div>
+    <div class="sites">
+      <div class="site"><b>Test</b><ul><li>One of each gateway</li><li>Test systems and secrets</li></ul></div>
+      <div class="site"><b>Production, Europe</b><ul><li>Several gateways and Redis</li><li>Its own secrets and limits</li></ul></div>
+      <div class="site"><b>Production, on-premises</b><ul><li>Gateways beside your ERP</li><li>Outgoing connections only, to Studio</li></ul></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Built to keep serving.</h2>
+  <dl class="facts gap">
+    <div><dt>Studio can be away</dt><dd>Gateways serve their last configuration for up to 24 hours by default, even after a restart.</dd></div>
+    <div><dt>No database on the traffic path</dt><dd>Gateways use Redis for shared limits and never connect to PostgreSQL.</dd></div>
+    <div><dt>Limits that hold across replicas</dt><dd>Rate limits and quotas are counted once for the whole group, not per gateway.</dd></div>
+    <div><dt>Going back is one step</dt><dd>Return a fleet to the revision it ran before. Studio shows which gateways serve it.</dd></div>
+  </dl>
+</div></section>
+
+<section class="band dark"><div class="in">
+  <h2>Ready for your security review.</h2>
+  <dl class="facts gap">
+    <div><dt>Separate organizations and roles</dt><dd>Each organization has its own users, secrets and traffic. Roles can be narrowed to single bundles and fleets (Preview).</dd></div>
+    <div><dt>Secrets stay secret</dt><dd>Encrypted at rest and write-only in Studio. HashiCorp Vault, AWS Secrets Manager and Azure Key Vault can supply them instead.</dd></div>
+    <div><dt>An audit log that shows tampering</dt><dd>Every change in Studio is recorded, and each record is linked to the one before it.</dd></div>
+    <div><dt>Control over outgoing calls</dt><dd>Private addresses are blocked unless you allow them, and you can list the hosts each fleet may call.</dd></div>
+    <div><dt>Automation</dt><dd>A management API for releases, configuration and publishing, with its own limited accounts.</dd></div>
+    <div><dt>Signed packages</dt><dd>Images and archives are signed and come with a list of the software inside.</dd></div>
+  </dl>
+  <div class="links"><a href="{{docs}}/operations/kubernetes">Kubernetes</a><a href="{{docs}}/operations/linux-server">Linux servers</a><a href="{{docs}}/operations/reference-architecture">Reference architecture</a><a href="{{docs}}/operations/security">Security</a></div>
+</div></section>

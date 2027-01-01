@@ -35,6 +35,9 @@ jobs:
       - name: Build static site
         run: npm run build
 
+      - name: Check links
+        run: npm run check
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

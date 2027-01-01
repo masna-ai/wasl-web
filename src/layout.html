@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{url}}{{address}}">
+<link rel="icon" href="/brand-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#2E6BFF">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wasl">
+<meta property="og:url" content="{{url}}{{address}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:image" content="{{url}}/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wasl: integrate your systems, govern every call">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script src="/config.js" defer></script>
+<script src="/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <a class="logo" href="/" aria-label="Wasl home"><img src="/img/wasl-logo.png" width="116" height="30" alt="Wasl"></a>
+  <button id="menuButton" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Main">
+    <details id="platformMenu">
+      <summary>Platform</summary>
+      <div class="drop">
+        <a href="/integration.html"><b>Integration</b><span>Flows, mappings and connectors</span></a>
+        <a href="/api-gateway.html"><b>API Gateway</b><span>Publish, secure and limit APIs</span></a>
+        <a href="/ai-gateway.html"><b>AI Gateway</b><span>One governed way to reach models</span></a>
+        <a href="/mcp-gateway.html"><b>MCP Gateway</b><span>Approved tools for AI agents</span></a>
+        <a href="/event-gateway.html"><b>Event Gateway</b><span>Kafka topics over HTTP</span></a>
+        <a href="/deploy.html"><b>Deploy and operate</b><span>Fleets, releases and traces</span></a>
+      </div>
+    </details>
+    <a href="/why-wasl.html">Why Wasl</a>
+    <a href="/developers.html">Developers</a>
+    <a href="/pricing.html">Pricing</a>
+    <a href="{{docs}}">Docs</a>
+    <a class="btn" href="/developers.html#get"><!--if released-->Download<!--else-->Get early access<!--end--></a>
+  </nav>
+</header>
+<main id="content">
+{{content}}
+</main>
+<footer class="foot">
+  <div class="in">
+    <div class="about">
+      <img src="/img/wasl-logo-white.png" width="116" height="32" alt="Wasl" loading="lazy">
+      <p>API management, enterprise integration and AI governance on one platform you run yourself.</p>
+    </div>
+    <div><h2>Platform</h2>
+      <a href="/integration.html">Integration</a><a href="/api-gateway.html">API Gateway</a><a href="/ai-gateway.html">AI Gateway</a>
+      <a href="/mcp-gateway.html">MCP Gateway</a><a href="/event-gateway.html">Event Gateway</a><a href="/deploy.html">Deploy and operate</a></div>
+    <div><h2>Developers</h2>
+      <a href="/developers.html">Developer Edition</a><a href="{{docs}}">Documentation</a><a href="{{docs}}/quickstart">Quickstart</a>
+      <a href="{{docs}}/api-reference/introduction">API reference</a><a href="{{docs}}/reference/release-notes">Release notes</a></div>
+    <div><h2>Company</h2>
+      <a href="/why-wasl.html">Why Wasl</a><a href="/pricing.html">Pricing</a><a href="/#contact">Contact</a>
+      <a href="https://www.linkedin.com/company/waslhq">LinkedIn</a><a href="https://x.com/waslhq">X</a><a href="https://www.youtube.com/@waslhq">YouTube</a></div>
+    <p class="legal">&copy; {{year}} WASL HQ. A product by <a href="https://nayma.ai">NAYMA</a>. Product names belong to their owners.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!--
+title: Enterprise integration with Flows | Wasl
+description: Connect REST, SOAP, databases, queues and SaaS with visual or JavaScript Flows. Map data, handle failures and run background jobs on your own infrastructure.
+-->
+<section class="head"><div class="in split">
+  <div>
+    <h1>Connect systems without building the plumbing again.</h1>
+    <p class="sub">A Flow calls your services, maps their data and handles what goes wrong. Draw it on a canvas or write it in JavaScript, then run it as an API or as a background job.</p>
+    <div class="acts"><a class="btn white" href="/developers.html#get">Try it</a><a class="btn line" href="{{docs}}/build/overview">Integration docs</a></div>
+  </div>
+  <div class="code"><p>A Flow in JavaScript</p><pre><code>const id = encodeURIComponent(request.getPathParam('id'));
+
+const customer = http.get('crm', { path: `/customers/${id}` });
+const orders = http.get('orders', {
+  path: '/orders', query: { customer: id }
+});
+
+response.json({
+  name: customer.body.name,
+  orders: orders.body.items
+});</code></pre></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Draw it, and still see exactly what runs.</h2>
+  <p class="lead">On the canvas you add steps, map fields from a sample response, and test the Flow with real or mocked calls. After a run, every step shows what went in and what came out.</p>
+  <figure class="gap"><img class="shot" src="/img/flow-canvas.jpg" width="1432" height="650" alt="Flow Canvas with an order Flow: trigger, customer lookup, check, price lookup and a loop over order lines"><figcaption>Flow Canvas in Wasl Studio, with an example order Flow.</figcaption></figure>
+</div></section>
+
+<section class="band tint"><div class="in">
+  <h2>Made for the day something fails.</h2>
+  <dl class="facts gap">
+    <div><dt>Retries that are safe</dt><dd>Reads are retried for you. Writes are retried only when the other system can recognise a repeat.</dd></div>
+    <div><dt>Undo and fallback steps</dt><dd>Give a step a fallback, or a handler that reverses earlier work when the Flow cannot finish.</dd></div>
+    <div><dt>Background jobs</dt><dd>The Worker runs Flows from schedules, queues, webhooks or an API call, and keeps each job in a database until it is done.</dd></div>
+    <div><dt>A place for failed jobs</dt><dd>Jobs that run out of retries wait in a dead-letter queue, where you can read the error and replay them.</dd></div>
+    <div><dt>Find a run by order number</dt><dd>Give runs your own key, such as an order number, and look them up by it later.</dd></div>
+    <div><dt>Alerts on failing Flows</dt><dd>Get told when a Flow fails several times in a row or too often in a period.</dd></div>
+  </dl>
+</div></section>
+
+<section class="band"><div class="in split start">
+  <div><h2>For the formats you really have.</h2>
+    <ul class="plain"><li>JSON, XML and CSV, with exact decimals for money</li><li>SOAP 1.1 and 1.2 calls from a normal step</li><li>XSLT transforms and schema checks</li><li>SQL queries and updates with bound parameters</li><li>Field mapping with defaults and conversions</li></ul></div>
+  <div><h2>What to know first.</h2>
+    <ul class="plain"><li>You choose canvas or JavaScript when you create a Flow. It cannot be converted later.</li><li>WSDL import and WS-Security are not supported for SOAP calls.</li><li>The Salesforce, ServiceNow, Stripe, HubSpot, Slack, Atlassian, Google Workspace and Microsoft Graph connectors are in Preview.</li><li>You add the MySQL and Oracle database drivers yourself.</li></ul></div>
+</div><div class="in"><div class="links"><a href="{{docs}}/build/flow-canvas">Flow Canvas guide</a><a href="{{docs}}/build/flow-js">JavaScript guide</a><a href="{{docs}}/gateways/worker">Background jobs</a><a href="{{docs}}/plugins/adapters">Connectors</a></div></div></section>

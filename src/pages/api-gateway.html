@@ -1,0 +1,44 @@
+<!--
+title: API Gateway and API management | Wasl
+description: Publish, secure and limit APIs with 48 built-in policies, versioned releases and a developer portal. Run the gateway on your own infrastructure.
+-->
+<section class="head"><div class="in split">
+  <div>
+    <h1>Publish APIs people can find, use and trust.</h1>
+    <p class="sub">Put a gateway in front of a service you have, or build the API in a Flow. Add sign-in and limits, release it, and let developers help themselves.</p>
+    <div class="acts"><a class="btn white" href="/developers.html#get">Try it</a><a class="btn line" href="{{docs}}/gateways/api">API Gateway docs</a></div>
+  </div>
+  <div class="code"><p>A call with an App key</p><pre><code>curl -i https://api.example.com/orders/EXP-1001 \
+  -H "x-api-key: $APP_KEY"
+
+HTTP/1.1 200 OK
+X-RateLimit-Limit: 100
+X-RateLimit-Remaining: 99</code></pre></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>48 policies, ready to attach.</h2>
+  <p class="lead">Add a policy to one API or share a set across many. No plugin to install and no code to write.</p>
+  <dl class="facts gap">
+    <div><dt>Sign-in</dt><dd>API keys, Basic, JWT, OAuth 2.0 and client certificates, with your own identity provider or the built-in OAuth server.</dd></div>
+    <div><dt>Traffic</dt><dd>Rate limits, quotas, spike arrest, concurrency limits, circuit breakers and response caching, counted across all your gateways.</dd></div>
+    <div><dt>Protection</dt><dd>Request and schema validation, size limits, a web application firewall, bot and IP checks, and webhook signatures.</dd></div>
+    <div><dt>Messages</dt><dd>Change headers and bodies, run XSLT, mask sensitive fields, and create or verify signed tokens and SAML assertions.</dd></div>
+  </dl>
+  <div class="links"><a href="{{docs}}/policies/catalog">See all 48 policies</a></div>
+</div></section>
+
+<section class="band tint"><div class="in split start">
+  <div><h2>Sell access, not addresses.</h2>
+    <p class="lead">Group APIs into a Product and give it Plans with their own limits. Developers sign up in your portal, choose a Plan, get a key and see their usage.</p>
+    <ul class="plain"><li>Approve each subscription, or let it start at once</li><li>Try an API in the browser before writing code</li><li>Usage counted per App and Plan for your billing</li></ul></div>
+  <div><h2>Release without surprises.</h2>
+    <p class="lead">A release is a numbered revision. You move the same revision from test to production, and go back to the one before it in one step.</p>
+    <ul class="plain"><li>See what changes before you deploy</li><li>Missing settings are named before the release</li><li>Ask for a second person's approval where it matters (Preview)</li><li>Import an OpenAPI file to start</li></ul></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>See where a request spent its time.</h2>
+  <p class="lead">Turn on a debug capture for one API and follow real requests through policies, Flow steps and backends. Dashboards show traffic, errors and latency for every API. Send logs to Grafana Loki, Elasticsearch, Datadog or OpenTelemetry.</p>
+  <div class="links"><a href="{{docs}}/quickstart">Build your first API</a><a href="{{docs}}/publish/portal">Developer Portal</a><a href="{{docs}}/operations/log-export">Log export</a></div>
+</div></section>

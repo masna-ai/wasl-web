@@ -1,0 +1,78 @@
+<!--
+title: Wasl Developer Edition: free on your computer
+description: Run Wasl Studio, an API Gateway and a sample API on your own computer with Docker and one file. Free for learning, development and testing.
+-->
+<section class="head"><div class="in split">
+  <div>
+    <!--if released--><!--else--><p class="stage">Coming soon</p><!--end-->
+    <h1>Wasl on your computer, free.</h1>
+    <p class="sub">The Developer Edition is the full product for learning, building, testing and demos. You need Docker and one file.</p>
+    <div class="acts"><a class="btn white" href="#get"><!--if released-->Download<!--else-->Tell me when it is out<!--end--></a><a class="btn line" href="{{docs}}/quickstart">Open the quickstart</a></div>
+  </div>
+  <div class="code"><p>After one command</p><pre><code>Studio        http://localhost:9090
+API Gateway   http://localhost:8090
+Sample API    http://localhost:8090/hello</code></pre></div>
+</div></section>
+
+<section class="band" id="get"><div class="in split start">
+<!--if released-->
+  <div>
+    <h2>Download and start.</h2>
+    <p class="lead">Save the file in an empty folder and open a terminal there.</p>
+    <div class="acts"><a class="btn" href="/compose.yaml" download>Download compose.yaml</a></div>
+    <p class="small" style="margin-top:20px">By using Wasl you accept the <a href="/terms.html">license terms</a>. The Developer Edition is not for production.</p>
+    <h3 style="margin-top:40px">You need</h3>
+    <ul class="plain"><li>Docker Desktop on macOS or Windows (with WSL 2), or Docker Engine with the Compose plugin on Linux</li><li>At least 4 GB of memory for Docker</li><li>An Intel, AMD or ARM processor</li></ul>
+  </div>
+<!--else-->
+  <div>
+    <h2>Be first to try it.</h2>
+    <p class="lead">The download is not public yet. Leave your email and we will send you the link on the day it is.</p>
+    <form class="lead-form" data-lead="developer-edition" data-done="Thank you. We will email you when the download is ready." novalidate>
+      <label for="devEmail">Email</label>
+      <input id="devEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+      <button class="btn">Notify me</button>
+      <p role="status"></p>
+    </form>
+    <h3 style="margin-top:24px">You will need</h3>
+    <ul class="plain"><li>Docker Desktop on macOS or Windows (with WSL 2), or Docker Engine with the Compose plugin on Linux</li><li>At least 4 GB of memory for Docker</li><li>An Intel, AMD or ARM processor</li></ul>
+  </div>
+<!--end-->
+  <ol class="steps">
+    <li><h3>Start Wasl</h3><p>It waits until everything works, then shows the addresses.</p><div class="code"><button type="button" data-copy>Copy</button><pre><code>docker compose run --rm start</code></pre></div></li>
+    <li><h3>Call the sample API</h3><div class="code"><button type="button" data-copy>Copy</button><pre><code>curl "http://localhost:8090/hello?name=Sara"</code></pre></div></li>
+    <li><h3>Open Studio</h3><p>Go to http://localhost:9090 and sign in as <code>superadmin</code>. This shows the password made for your installation:</p><div class="code"><button type="button" data-copy>Copy</button><pre><code>docker compose exec studio cat /run/wasl/administrator-password</code></pre></div></li>
+    <li><h3>Build your own API</h3><p>The <a href="{{docs}}/quickstart">quickstart</a> takes you from an empty project to an API with a key.</p></li>
+  </ol>
+</div></section>
+
+<section class="band tint"><div class="in">
+  <h2>What is in the box.</h2>
+  <dl class="facts gap">
+    <div><dt>Studio and an API Gateway</dt><dd>Build Flows and APIs, add policies, deploy and trace them.</dd></div>
+    <div><dt>PostgreSQL and Redis</dt><dd>Included and set up for you. Your work is kept when you stop.</dd></div>
+    <div><dt>A working API</dt><dd>Already deployed, so you have something to call and take apart.</dd></div>
+    <div><dt>Passwords of your own</dt><dd>Made on the first start. Nothing ships with a default password, and every port is open to your computer only.</dd></div>
+  </dl>
+  <p class="lead">The download starts with Studio and the API Gateway. The license also covers one AI, Event and MCP Gateway and one Worker, which you add separately.</p>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Where to go next.</h2>
+  <div class="rows gap">
+    <a href="{{docs}}/quickstart"><h3>Your first API</h3><p>Create it, deploy it, give an App a key, and see a call refused without one.</p><span>Start</span></a>
+    <a href="{{docs}}/build/flow-canvas"><h3>An integration on the canvas</h3><p>Call two services, map their data and handle a failure.</p><span>Build</span></a>
+    <a href="{{docs}}/tutorials/mcp-served"><h3>A tool for an AI agent</h3><p>Offer a deployed API to an agent, with permission for that tool only.</p><span>Publish</span></a>
+    <a href="{{docs}}/plugins/adapter-sdk"><h3>Your own connector</h3><p>Describe one in YAML, or write it in Java with the adapter SDK.</p><span>Extend</span></a>
+  </div>
+</div></section>
+
+<section class="band tint"><div class="in faq">
+  <h2 style="margin-bottom:32px">Questions.</h2>
+  <details><summary>What may I use it for?</summary><p>Learning, development, tests and demos, for as long as you like. Production use needs an Enterprise license.</p></details>
+  <details><summary>Is anything missing from it?</summary><p>No feature is. Without a license key you can have one organization and one gateway or Worker of each type.</p></details>
+  <details><summary>Is Wasl open source?</summary><p>No. The Developer Edition is free to use, but the source code is not public.</p></details>
+  <details><summary>Does it send data to you?</summary><p>No license server is contacted. Your APIs, Flows and data stay on your computer.</p></details>
+  <details><summary>Can my APIs call a service on my own computer?</summary><p>Yes, after you allow it in a small settings file. <a href="{{docs}}/getting-started/install">The install guide</a> shows the two lines.</p></details>
+  <details><summary>How do I stop it or remove it?</summary><p><code>docker compose down</code> stops it and keeps your work. <code>docker compose down -v</code> deletes everything.</p></details>
+</div></section>
